@@ -28,14 +28,16 @@ function remaining(until: number, now: number) {
 /** Odbrojavanje novogodišnjeg popusta, iznad thumbnail paketa. */
 export function SaleCountdown() {
   const until = saleDeadline(NEW_YEAR_SALE.untilLabel);
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    const clock = window.setInterval(() => setNow(Date.now()), 1000);
+    const tick = () => setNow(Date.now());
+    tick();
+    const clock = window.setInterval(tick, 1000);
     return () => window.clearInterval(clock);
   }, []);
 
-  const clock = remaining(until, now);
+  const clock = now === null ? null : remaining(until, now);
 
   return (
     <div className="my-8 flex flex-col gap-6 rounded-[1.6rem] border border-white/10 bg-white/[0.04] px-5 py-5 sm:my-10 sm:px-7 sm:py-6 lg:flex-row lg:items-center lg:justify-between">
@@ -50,7 +52,7 @@ export function SaleCountdown() {
         {UNITS.map((unit) => (
           <li key={unit.key} className="min-w-16 rounded-2xl border border-white/10 bg-black/40 px-2 py-3 text-center sm:min-w-20 sm:px-4">
             <p className="font-heading text-3xl font-black italic tabular-nums leading-none text-white sm:text-4xl">
-              {String(clock[unit.key]).padStart(2, "0")}
+              {String(clock?.[unit.key] ?? 0).padStart(2, "0")}
             </p>
             <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">{unit.label}</p>
           </li>
