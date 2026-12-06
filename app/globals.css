@@ -1,26 +1,596 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
+/* ------------------------------------------------------------------ */
+/* Dizajn tokeni — menjaj boje ovde                                    */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ghost-black: #050208;
+  --ghost-night: #08060f;
+  --ghost-surface: #100b1a;
+  --ghost-raised: #181125;
+  --ghost-line: rgba(255, 255, 255, 0.07);
+  --ghost-line-strong: rgba(255, 255, 255, 0.14);
+
+  /* Puna ljubičasta ostaje za reč „konkurencije”. Glavni preliv je plavi. */
+  --ghost-purple: #7c3aed;
+  --ghost-fuchsia: #8b5cf6;
+  --ghost-pink: #a78bfa;
+  --ghost-violet-deep: #5b21b6;
+  --ghost-muted: #a1a1aa;
+
+  --ghost-gradient: linear-gradient(100deg, #7dd3fc 0%, #60a5fa 42%, #2563eb 100%);
+  --ghost-gradient-strong: linear-gradient(100deg, #60a5fa 0%, #2563eb 100%);
+
+  --nav-height: 4rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --nav-height: 4.5rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------ */
+/* Osnova                                                              */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--ghost-black);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* offset za sticky navbar kod anchor skrolovanja */
+    scroll-padding-top: var(--nav-height);
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* zaključaj skrol dok je otvoren modal */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    color: #fff;
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* suptilan noise (zrno) preko cele stranice; ne hvata klikove */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.45);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  [role="tab"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Komponente                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Tekst u akcent gradijentu */
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #7dd3fc 0%,
+      #60a5fa 28%,
+      #2563eb 52%,
+      #7dd3fc 76%,
+      #3b82f6 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: gradient-shift 7s ease-in-out infinite;
+  }
+
+  /* Osnovna kartica */
+  .card {
+    position: relative;
+    border-radius: 1rem;
+    border: 1px solid var(--ghost-line);
+    background: var(--ghost-surface);
+  }
+
+  /* Kartica sa gradijentnom ivicom i glow efektom na hover/fokus */
+  .glow-card {
+    position: relative;
+    border-radius: 1rem;
+    border: 1px solid var(--ghost-line);
+    background: var(--ghost-surface);
+    transition:
+      box-shadow 0.35s ease,
+      transform 0.35s ease,
+      background-color 0.35s ease;
+  }
+
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glow-border, var(--ghost-gradient));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .glow-card:hover,
+  .glow-card:focus-visible,
+  .glow-card[data-active="true"] {
+    background: var(--ghost-raised);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 50px -18px var(--glow-color, rgba(37, 99, 235, 0.55));
+  }
+
+  .glow-card:hover::before,
+  .glow-card:focus-visible::before,
+  .glow-card[data-active="true"]::before {
+    opacity: 1;
+  }
+
+  /* Primarno (gradijent) dugme */
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    background-image: var(--ghost-gradient-strong);
+    color: #fff;
+    box-shadow:
+      0 10px 34px -10px rgba(37, 99, 235, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition:
+      filter 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    box-shadow:
+      0 14px 44px -8px rgba(37, 99, 235, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.38) 48%,
+      transparent 66%
+    );
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover::after {
+    animation: shine 0.7s ease;
+  }
+
+  /* Pozadine */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, #000 25%, transparent 78%);
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(54% 48% at 78% 16%, rgba(37, 99, 235, 0.32), transparent 70%),
+      radial-gradient(46% 42% at 14% 18%, rgba(56, 189, 248, 0.22), transparent 72%),
+      radial-gradient(42% 36% at 50% 100%, rgba(96, 165, 250, 0.14), transparent 70%);
+  }
+
+  .section-glow {
+    background: radial-gradient(
+      50% 60% at 50% 50%,
+      rgba(37, 99, 235, 0.16),
+      transparent 70%
+    );
+  }
+
+  /* Ulazna animacija hero sekcije (čist CSS, ne čeka JavaScript) */
+  .hero-enter {
+    animation: hero-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .float {
+    animation: float var(--float-duration, 7s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+
+  .thumb-wall {
+    position: absolute;
+    inset: -8%;
+    z-index: 0;
+    overflow: hidden;
+    perspective: 1400px;
+  }
+
+  .thumb-wall-in {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    gap: 1rem;
+    width: max(1800px, 165vw);
+    height: max(1500px, 195vh);
+    opacity: 0.62;
+    transform: translate(-50%, -50%) rotateX(30deg) rotateZ(-15deg);
+  }
+
+  .thumb-col {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .thumb-track {
+    display: flex;
+    flex-direction: column;
+    animation-name: thumb-up;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  .thumb-col:nth-child(even) .thumb-track {
+    animation-name: thumb-down;
+  }
+
+  .thumb-card {
+    margin-bottom: 1rem;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(40px);
+    animation: orb 9s ease-in-out infinite;
+  }
+
+  .bounce-y {
+    animation: bounce-y 1.6s ease-in-out infinite;
+  }
+
+  .draw-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.4s ease forwards;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+
+  .grow-line {
+    transform-origin: top;
+    animation: grow-y 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+
+  /* Marquee — beskonačni horizontalni skrol */
+  .marquee {
+    --marquee-gap: 1rem;
+    display: flex;
+    gap: var(--marquee-gap);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--marquee-gap);
+    min-width: 100%;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee[data-reverse="true"] .marquee-track {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Modal (native <dialog>) */
+  .modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(100% - 1.5rem, 64rem);
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+    border-radius: 1.25rem;
+    border: 1px solid var(--ghost-line-strong);
+    background: var(--ghost-surface);
+    color: #fff;
+    padding: 0;
+    box-shadow: 0 0 120px -20px rgba(37, 99, 235, 0.45);
+  }
+
+  .modal[open] {
+    animation: modal-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .modal::backdrop {
+    background: rgba(5, 2, 8, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: fade-in 0.28s ease;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyframes                                                           */
+/* ------------------------------------------------------------------ */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-100% - var(--marquee-gap)));
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes thumb-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes thumb-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: -3.5rem;
+  left: -2.5rem;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 9999px;
+  background: var(--service-glow, rgba(96, 165, 250, 0.6));
+  filter: blur(28px);
+  opacity: 0.7;
+  animation: service-glow 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+li:nth-child(even) .service-card::before {
+  left: auto;
+  right: -2.5rem;
+  animation-delay: -2.4s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.service-icon {
+  animation: service-icon 3.8s ease-in-out infinite;
+  transition: transform 0.35s ease;
+}
+
+.service-card:hover .service-icon {
+  animation-play-state: paused;
+  transform: scale(1.08) rotate(-6deg);
+}
+
+@keyframes service-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(22px, 18px, 0) scale(1.2);
+  }
+}
+
+@keyframes service-icon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes orb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -30px, 0) scale(1.15);
+  }
+}
+
+@keyframes bounce-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* prefers-reduced-motion                                              */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .float,
+  .marquee-track,
+  .thumb-track,
+  .service-card::before,
+  .service-icon {
+    animation: none !important;
+  }
+
+  /* bez animacije marquee postaje običan red koji se ručno skroluje */
+  .marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track[aria-hidden="true"] {
+    display: none;
+  }
 }

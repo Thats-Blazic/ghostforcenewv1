@@ -1,17 +1,24 @@
 {
-  "name": "ghostforcenew",
-  "version": "0.1.0",
+  "name": "ghost-force-studio",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "placeholders": "node scripts/generate-placeholders.mjs"
   },
   "dependencies": {
+    "framer-motion": "^15.0.1",
+    "lucide-react": "^1.88.0",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-icons": "^5.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

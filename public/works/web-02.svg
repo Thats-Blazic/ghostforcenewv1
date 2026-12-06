@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#170b28"/>
+      <stop offset="1" stop-color="#07030d"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.18" cy="0.12" r="0.85">
+      <stop offset="0" stop-color="#ec4899" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0.92" cy="0.95" r="0.8">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.765"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#fff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#g1)"/>
+  <rect width="100%" height="100%" fill="url(#g2)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  <rect x="130" y="70" width="1020" height="580" rx="26" fill="#0d0817" stroke="#fff" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="130" y="70" width="1020" height="62" rx="26" fill="#fff" fill-opacity="0.05"/>
+  <circle cx="170" cy="101" r="9" fill="#fb7185"/><circle cx="200" cy="101" r="9" fill="#fbbf24"/><circle cx="230" cy="101" r="9" fill="#34d399"/>
+  <rect x="330" y="85" width="620" height="32" rx="16" fill="#fff" fill-opacity="0.07"/>
+  <rect x="190" y="200" width="330" height="34" rx="17" fill="url(#accent)"/>
+  <rect x="190" y="254" width="430" height="34" rx="17" fill="#fff" fill-opacity="0.85"/>
+  <rect x="190" y="326" width="380" height="14" rx="7" fill="#fff" fill-opacity="0.25"/>
+  <rect x="190" y="354" width="320" height="14" rx="7" fill="#fff" fill-opacity="0.25"/>
+  <rect x="190" y="412" width="170" height="52" rx="26" fill="url(#accent)"/>
+  <rect x="376" y="412" width="170" height="52" rx="26" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="2"/>
+  <rect x="700" y="180" width="390" height="300" rx="20" fill="url(#accent)" fill-opacity="0.35" stroke="#fff" stroke-opacity="0.15"/>
+  <text x="895" y="350" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="900" fill="#fff">WEB #02</text>
+  <rect x="190" y="530" width="270" height="80" rx="16" fill="#fff" fill-opacity="0.05"/>
+  <rect x="505" y="530" width="270" height="80" rx="16" fill="#fff" fill-opacity="0.05"/>
+  <rect x="820" y="530" width="270" height="80" rx="16" fill="#fff" fill-opacity="0.05"/>
+  <text x="130" y="694" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#fff" fill-opacity="0.7">Placeholder · zameni mockup-om u public/works/ (web-02.svg)</text>
+</svg>
