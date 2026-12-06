@@ -41,8 +41,14 @@
     scroll-behavior: smooth;
     /* offset za sticky navbar kod anchor skrolovanja */
     scroll-padding-top: var(--nav-height);
-    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Na telefonu gutter ostavlja praznu traku pored sticky/fixed traka. */
+  @media (min-width: 1024px) {
+    html {
+      scrollbar-gutter: stable;
+    }
   }
 
   /* zaključaj skrol dok je otvoren modal */

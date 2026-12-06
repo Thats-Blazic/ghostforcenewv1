@@ -84,7 +84,7 @@ export function Navbar() {
         scrolled || menuOpen ? "bg-ghost-black/75 backdrop-blur-xl" : "bg-transparent",
       )}
     >
-      <div className="mx-auto grid h-(--nav-height) max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-(--nav-height) w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-0 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
         <Logo onClick={closeMenu} />
 
         <nav aria-label="Glavna navigacija" className="hidden lg:block">

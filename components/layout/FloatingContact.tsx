@@ -73,11 +73,11 @@ export function FloatingContact() {
       <div
         inert={!visible}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-30 border-t border-ghost-line bg-ghost-black/85 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition duration-300 md:hidden",
+          "fixed inset-x-0 bottom-0 z-30 w-full border-t border-ghost-line bg-ghost-black/85 px-0 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition duration-300 md:hidden",
           !visible && hiddenClasses,
         )}
       >
-        <div className="mx-auto flex max-w-md items-center gap-3">
+        <div className="flex w-full items-center gap-2">
           <ButtonLink href={CONTACT_HREF} className="flex-1">
             <MessageCircle className="size-5" aria-hidden="true" />
             {floating.mobileBarLabel}
