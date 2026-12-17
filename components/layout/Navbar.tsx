@@ -84,7 +84,7 @@ export function Navbar() {
         scrolled || menuOpen ? "bg-ghost-black/75 backdrop-blur-xl" : "bg-transparent",
       )}
     >
-      <div className="mx-auto grid h-(--nav-height) w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-0 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-(--nav-height) w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-4 sm:gap-4 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
         <Logo onClick={closeMenu} />
 
         <nav aria-label="Glavna navigacija" className="hidden lg:block">
@@ -117,7 +117,7 @@ export function Navbar() {
               Free
             </span>
           </Link>
-          <ButtonLink href={navCta.href} size="sm" className="hidden px-5 sm:inline-flex">
+          <ButtonLink href={navCta.href} size="sm" className="max-sm:!hidden px-5">
             {navCta.label}
           </ButtonLink>
           <button

@@ -73,7 +73,7 @@ export function FloatingContact() {
       <div
         inert={!visible}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-30 w-full border-t border-ghost-line bg-ghost-black/85 px-0 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition duration-300 md:hidden",
+          "fixed inset-x-0 bottom-0 z-30 w-full border-t border-ghost-line bg-ghost-black/85 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition duration-300 md:hidden",
           !visible && hiddenClasses,
         )}
       >
