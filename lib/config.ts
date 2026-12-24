@@ -51,11 +51,11 @@ export const CURRENCY = "€";
 
 export const PRICES = {
   /** Starter — jedan thumbnail */
-  starter: 15,
+  starter: 30,
   /** Naša preporuka — paket od 10 thumbnail-a */
-  popular: 60,
+  popular: 140,
   /** Pro — mesečna saradnja */
-  pro: 199,
+  pro: 250,
 } as const;
 
 /** Novogodišnja akcija. Pune cene ostaju u PRICES, sajt prikazuje umanjene. */
@@ -67,9 +67,9 @@ export const NEW_YEAR_SALE = {
 
 /** Akcijske cene. Starter i Pro su zaokruženi na ,99, Creator je tačnih −30%. */
 const SALE_PRICE = {
-  [PRICES.starter]: 9.99,
-  [PRICES.popular]: 42,
-  [PRICES.pro]: 139.99,
+  [PRICES.starter]: 25,
+  [PRICES.popular]: 110,
+  [PRICES.pro]: 200,
 } as const;
 
 export function salePrice(amount: number): number {
