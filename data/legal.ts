@@ -1,4 +1,4 @@
-import { EMAIL, OWNER_NAME, STUDIO_NAME } from "@/lib/config";
+import { EMAIL, STUDIO_NAME } from "@/lib/config";
 
 /**
  * PRAVNE STRANICE (/uslovi i /privatnost)
@@ -20,7 +20,7 @@ export const terms: LegalDocument = {
   title: "Uslovi korišćenja",
   description: `Uslovi korišćenja sajta i usluga studija ${STUDIO_NAME}.`,
   updated: UPDATED,
-  intro: `Ovi uslovi uređuju korišćenje sajta i usluga koje pruža ${STUDIO_NAME} (u daljem tekstu: „studio“), koji vodi ${OWNER_NAME}. Korišćenjem sajta ili naručivanjem usluge prihvataš ove uslove.`,
+  intro: `Ovi uslovi uređuju korišćenje sajta i usluga koje pruža ${STUDIO_NAME} (u daljem tekstu: „studio“). Korišćenjem sajta ili naručivanjem usluge prihvataš ove uslove.`,
   sections: [
     {
       heading: "1. Usluge",

@@ -24,7 +24,7 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 28,
+  y = 16,
   as = "div",
 }: {
   children: ReactNode;
@@ -38,10 +38,10 @@ export function Reveal({
     <Component
       data-reveal=""
       className={className}
-      initial={{ opacity: 0, y, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-      transition={{ duration: 0.7, ease: EASE, delay }}
+      transition={{ duration: 0.5, ease: EASE, delay }}
     >
       {children}
     </Component>

@@ -1,12 +1,11 @@
 "use client";
 
-import { ExternalLink, Play, TrendingUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Play } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import { useEffect, useRef, useState } from "react";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
+import { Section, SectionTitle } from "@/components/ui/Section";
 import { CONTACT_HREF, sectionIds } from "@/data/navigation";
 import {
   featuredWorkIds,
@@ -27,78 +26,60 @@ const shownIds = new Set<string>([...featuredWorkIds, ...reelWorkIds]);
 const moreThumbs = works.filter((work) => work.category === "thumbnails" && !shownIds.has(work.id));
 
 /**
- * Izdvojeni thumbnail-i i četiri kratka formata.
+ * Radovi složeni kao YouTube feed: thumbnail ostaje čist, a naslov i kanal stoje ispod.
  * Koje kartice se vide: `featuredWorkIds` i `reelWorkIds` u `data/works.ts`.
  */
 export function Works() {
   const [selected, setSelected] = useState<Work | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const [lead, sideA, sideB, ...restFeatured] = featured;
+  const [lead, ...rest] = featured;
+
+  const extra = showAll ? moreThumbs : moreThumbs.slice(0, 2);
+  const thumbs = [...featured, ...extra];
+  const group = selected?.videoFile ? reels : thumbs;
+  const index = selected ? group.findIndex((work) => work.id === selected.id) : -1;
+  const move = (step: number) => setSelected(group[(index + step + group.length) % group.length]);
 
   return (
-    <Section id={sectionIds.works} containerClassName="max-w-7xl">
-      <Reveal className="mb-8 max-w-4xl sm:mb-10">
-        <h2
-          id={`${sectionIds.works}-naslov`}
-          className="text-left font-heading text-[2.6rem] font-black italic uppercase leading-[0.9] tracking-tight text-white sm:text-6xl lg:text-7xl"
-        >
-          {worksCopy.title.replace(/\*/g, "")}
-        </h2>
-      </Reveal>
+    <Section id={sectionIds.works}>
+      <SectionTitle id={sectionIds.works} title={worksCopy.title} lead={worksCopy.subtitle} />
 
-      {lead ? (
-        <div className="grid items-stretch gap-3 lg:grid-cols-[1.7fr_1fr]">
-          <ShowcaseCard work={lead} large onOpen={() => setSelected(lead)} />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            {sideA ? <ShowcaseCard work={sideA} onOpen={() => setSelected(sideA)} /> : null}
-            {sideB ? <ShowcaseCard work={sideB} onOpen={() => setSelected(sideB)} /> : null}
-          </div>
+      <ul className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        {lead ? (
+          <li className="sm:col-span-2 lg:row-span-2">
+            <ThumbCard work={lead} large onOpen={() => setSelected(lead)} />
+          </li>
+        ) : null}
+        {rest.map((work) => (
+          <li key={work.id}>
+            <ThumbCard work={work} onOpen={() => setSelected(work)} />
+          </li>
+        ))}
+        {extra.map((work) => (
+          <li key={work.id}>
+            <ThumbCard work={work} onOpen={() => setSelected(work)} />
+          </li>
+        ))}
+      </ul>
+
+      {moreThumbs.length > 2 ? (
+        <div className="mt-10 flex justify-center">
+          <Button variant="secondary" onClick={() => setShowAll((open) => !open)} aria-expanded={showAll}>
+            {showAll ? worksLabels.hideAll : `${worksLabels.seeAll} (${works.filter((w) => w.category === "thumbnails").length})`}
+          </Button>
         </div>
       ) : null}
 
-      {restFeatured.length > 0 ? (
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {restFeatured.map((work) => (
-            <li key={work.id}>
-              <ShowcaseCard work={work} onOpen={() => setSelected(work)} />
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="mt-12">
-        <h3 className="text-left text-sm font-semibold text-white sm:text-base">{worksLabels.shortForm}</h3>
-        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {reels.map((work) => (
-            <li key={work.id}>
-              <ShowcaseCard work={work} reel onOpen={() => setSelected(work)} />
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {moreThumbs.length > 0 ? (
-        <div className="mt-8 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setShowAll((open) => !open)}
-            aria-expanded={showAll}
-            className="inline-flex h-12 items-center rounded-full bg-ghost-gradient-strong px-6 text-sm font-semibold text-white shadow-[0_12px_34px_-12px_rgba(37,99,235,0.85)] transition hover:brightness-110"
-          >
-            {showAll ? worksLabels.hideAll : worksLabels.seeAll}
-          </button>
-        </div>
-      ) : null}
-
-      {showAll ? (
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {moreThumbs.map((work) => (
-            <li key={work.id}>
-              <ShowcaseCard work={work} onOpen={() => setSelected(work)} />
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <h3 className="mb-6 mt-16 font-heading text-2xl font-black uppercase italic tracking-tight sm:text-3xl">
+        {worksLabels.shortForm}
+      </h3>
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-4 lg:grid-cols-4">
+        {reels.map((work) => (
+          <li key={work.id}>
+            <ReelCard work={work} onOpen={() => setSelected(work)} />
+          </li>
+        ))}
+      </ul>
 
       <Modal
         open={selected !== null}
@@ -106,115 +87,151 @@ export function Works() {
         label={selected ? `${selected.client}: ${selected.title}` : worksLabels.open}
         closeLabel={worksLabels.close}
       >
-        {selected ? <WorkDetails work={selected} onClose={() => setSelected(null)} /> : null}
+        {selected ? (
+          <WorkDetails
+            key={selected.id}
+            work={selected}
+            onClose={() => setSelected(null)}
+            onMove={index >= 0 && group.length > 1 ? move : undefined}
+          />
+        ) : null}
       </Modal>
     </Section>
   );
 }
 
-function ResultLine({ client, result }: { client?: string; result: string }) {
+function Avatar({ work, large }: { work: Work; large?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2 text-sm font-semibold">
-      <TrendingUp className="size-4 shrink-0 text-ghost-purple" aria-hidden="true" />
-      <span>
-        {client ? <span className="text-white">{client}: </span> : null}
-        <span className="text-gradient">{result}</span>
+    <span
+      className={cn(
+        "relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-ghost-raised font-bold text-ghost-sky",
+        large ? "size-12 text-lg" : "size-9 text-sm",
+      )}
+    >
+      {work.avatar ? (
+        <Image src={work.avatar} alt="" fill sizes="48px" className="object-cover object-[center_25%]" />
+      ) : (
+        work.client.trim().charAt(0).toUpperCase()
+      )}
+    </span>
+  );
+}
+
+function Caption({ work, large }: { work: Work; large?: boolean }) {
+  return (
+    <span className="mt-3 flex items-start gap-3">
+      <Avatar work={work} large={large} />
+      <span className="min-w-0">
+        <span className={cn("block font-semibold leading-snug text-white", large ? "text-xl sm:text-2xl" : "text-[0.95rem]")}>
+          {work.title}
+        </span>
+        <span className={cn("mt-0.5 block text-zinc-400", large ? "text-base" : "text-sm")}>{work.client}</span>
       </span>
     </span>
   );
 }
 
-function ShowcaseCard({
-  work,
-  onOpen,
-  large = false,
-  reel = false,
-}: {
-  work: Work;
-  onOpen: () => void;
-  large?: boolean;
-  reel?: boolean;
-}) {
-  const initial = work.client.trim().charAt(0).toUpperCase();
-
+function ThumbCard({ work, onOpen, large }: { work: Work; onOpen: () => void; large?: boolean }) {
   return (
     <button
       type="button"
       onClick={onOpen}
       aria-label={`${worksLabels.open}: ${work.client}, ${work.title}`}
-      className={cn(
-        "group relative block w-full overflow-hidden rounded-[1.35rem] bg-[#0b1020] text-left shadow-[0_18px_40px_-24px_rgba(0,0,0,0.85)]",
-        reel ? "aspect-[9/16]" : large ? "aspect-video lg:aspect-auto lg:h-full lg:min-h-[420px]" : "aspect-video",
-      )}
+      className="group block w-full rounded-2xl text-left"
     >
-      {work.videoFile ? (
-        <video
-          src={work.videoFile}
-          muted
-          loop
-          autoPlay
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 size-full object-cover"
-        />
-      ) : (
+      <span className="work-frame relative block aspect-video overflow-hidden rounded-xl bg-ghost-surface">
         <Image
           src={work.image}
           alt=""
           fill
-          sizes={large ? "(min-width: 1024px) 720px, 100vw" : reel ? "240px" : "(min-width: 1024px) 320px, 50vw"}
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          sizes={large ? "(min-width: 1024px) 620px, 100vw" : "(min-width: 1024px) 310px, (min-width: 640px) 50vw, 100vw"}
+          className="object-cover"
         />
-      )}
-      <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/25" />
-
-      <span className="absolute left-3 top-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full bg-black/55 py-1 pl-1 pr-3 text-xs font-semibold text-white backdrop-blur-md">
-        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ghost-gradient-strong text-[11px] font-bold">
-          {initial}
-        </span>
-        <span className="truncate">{work.client}</span>
       </span>
-
-      {reel ? (
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white backdrop-blur-md transition group-hover:scale-110 group-hover:bg-white/30"
-        >
-          <Play className="size-5 translate-x-0.5 fill-current" />
-        </span>
-      ) : null}
-
-      <span className="absolute inset-x-3 bottom-3 flex flex-col items-start gap-1.5">
-        <span className="rounded-full bg-ghost-gradient-strong px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-          {reel ? worksLabels.reelTag : worksLabels.thumbnailTag}
-        </span>
-        <span className={cn("font-bold leading-tight text-white", large ? "text-lg sm:text-2xl" : "text-sm sm:text-base")}>
-          {work.title}
-        </span>
-      </span>
+      <Caption work={work} large={large} />
     </button>
   );
 }
 
-function WorkDetails({ work, onClose }: { work: Work; onClose: () => void }) {
+/** Klip se učitava i vrti samo dok je na ekranu. Pun kvalitet i zvuk su u modalu. */
+function ReelCard({ work, onOpen }: { work: Work; onOpen: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`${worksLabels.playVideo}: ${work.client}, ${work.title}`}
+      className="group block w-full rounded-2xl text-left"
+    >
+      <span className="work-frame relative block aspect-[9/16] overflow-hidden rounded-xl bg-ghost-surface">
+        <video
+          ref={ref}
+          src={work.previewFile}
+          poster={work.image}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          className="pointer-events-none absolute inset-0 size-full object-cover"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-3 right-3 grid size-11 place-items-center rounded-full bg-black/65 transition-colors group-hover:bg-[#2563eb]"
+        >
+          <Play className="size-4 translate-x-px fill-current" />
+        </span>
+      </span>
+      <Caption work={work} />
+    </button>
+  );
+}
+
+function WorkDetails({ work, onClose, onMove }: { work: Work; onClose: () => void; onMove?: (step: number) => void }) {
   const embedUrl = work.videoUrl ? getVideoEmbedUrl(work.videoUrl) : null;
   const category = workCategories.find((item) => item.id === work.category);
 
+  useEffect(() => {
+    if (!onMove) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLVideoElement) return;
+      if (event.key === "ArrowRight") onMove(1);
+      if (event.key === "ArrowLeft") onMove(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onMove]);
+
   return (
     <div>
-      <div className={cn("relative w-full bg-black", work.videoFile ? "mx-auto aspect-[9/16] max-w-sm" : "aspect-video")}>
+      <div className={cn("relative bg-black", work.videoFile ? "mx-auto h-[min(70dvh,46rem)] w-full" : "aspect-video w-full")}>
         {work.videoFile ? (
           <video
             src={work.videoFile}
+            poster={work.image}
             controls
             autoPlay
             playsInline
             title={`${work.client}: ${work.title}`}
-            className="absolute inset-0 size-full bg-black object-contain"
+            className="absolute inset-0 size-full object-contain"
           />
         ) : embedUrl ? (
-          // iframe postoji samo dok je modal otvoren, pa se video učitava tek na klik
           <iframe
             src={embedUrl}
             title={`${work.client}: ${work.title}`}
@@ -234,27 +251,31 @@ function WorkDetails({ work, onClose }: { work: Work; onClose: () => void }) {
         )}
       </div>
 
-      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6">
-        <div className="flex flex-col gap-1.5">
-          {category ? (
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ghost-muted">
-              {category.label}
+      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex items-start gap-3">
+          <Avatar work={work} large />
+          <div>
+            <h3 className="text-xl font-bold leading-tight sm:text-2xl">{work.title}</h3>
+            <p className="mt-1 text-zinc-400">
+              {work.client}
+              {category ? `, ${category.label.toLowerCase()}` : null}
             </p>
-          ) : null}
-          <h3 className="font-heading text-xl font-bold sm:text-2xl">{work.client}</h3>
-          <p className="text-ghost-muted">{work.title}</p>
-          <ResultLine result={work.result} />
+          </div>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {onMove ? (
+            <>
+              <Button variant="secondary" size="sm" className="w-11 px-0" aria-label="Prethodni rad" onClick={() => onMove(-1)}>
+                <ChevronLeft className="size-5 shrink-0" aria-hidden="true" />
+              </Button>
+              <Button variant="secondary" size="sm" className="w-11 px-0" aria-label="Sledeći rad" onClick={() => onMove(1)}>
+                <ChevronRight className="size-5 shrink-0" aria-hidden="true" />
+              </Button>
+            </>
+          ) : null}
           {work.liveUrl ? (
             <ButtonLink href={work.liveUrl} variant="secondary" size="sm">
               {worksLabels.visitSite}
-              <ExternalLink className="size-4" aria-hidden="true" />
-            </ButtonLink>
-          ) : null}
-          {work.videoUrl && !embedUrl ? (
-            <ButtonLink href={work.videoUrl} variant="secondary" size="sm">
-              {worksLabels.playVideo}
               <ExternalLink className="size-4" aria-hidden="true" />
             </ButtonLink>
           ) : null}

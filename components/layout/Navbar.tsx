@@ -81,14 +81,14 @@ export function Navbar() {
     <header
       className={cn(
         "sticky top-0 z-40 transition-colors duration-300",
-        scrolled || menuOpen ? "bg-ghost-black/75 backdrop-blur-xl" : "bg-transparent",
+        scrolled || menuOpen ? "bg-ghost-black/85 backdrop-blur-xl" : "bg-transparent",
       )}
     >
       <div className="mx-auto grid h-(--nav-height) w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-4 sm:gap-4 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
         <Logo onClick={closeMenu} />
 
         <nav aria-label="Glavna navigacija" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-5 xl:gap-8">
             {headerLinks.map((link) => (
               <li key={link.id}>
                 <Link
@@ -110,7 +110,7 @@ export function Navbar() {
           <Link
             href={`/#${sectionIds.pack}`}
             aria-current={active === sectionIds.pack ? "location" : undefined}
-            className="hidden h-10 items-center gap-1.5 rounded-full border border-[#ff2a4a]/70 bg-[#ff2a4a]/15 px-3.5 text-sm font-black uppercase italic tracking-tight text-white shadow-[0_0_22px_rgba(255,42,74,0.28)] md:inline-flex"
+            className="hidden h-11 items-center whitespace-nowrap gap-1.5 rounded-full border border-[#ff2a4a]/70 bg-[#ff2a4a]/15 px-3.5 text-sm font-black uppercase italic tracking-tight text-white transition hover:bg-[#ff2a4a]/30 md:inline-flex"
           >
             Ghost Pack
             <span className="rounded-full bg-[#ff2a4a] px-1.5 py-px text-[10px] font-bold not-italic leading-4 tracking-normal">

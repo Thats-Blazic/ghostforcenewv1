@@ -2,21 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { NEW_YEAR_SALE } from "@/lib/config";
+import { saleDeadline, useSaleActive } from "@/lib/sale";
 
 const UNITS = [
-  { key: "days", label: "Dana" },
-  { key: "hours", label: "Sati" },
-  { key: "minutes", label: "Min" },
-  { key: "seconds", label: "Sek" },
+  { key: "days", label: "dana" },
+  { key: "hours", label: "sati" },
+  { key: "minutes", label: "min" },
+  { key: "seconds", label: "sek" },
 ] as const;
 
-function saleDeadline(label: string) {
-  const [day, month, year] = label.split(".").map(Number);
-  return new Date(year, month - 1, day, 23, 59, 59).getTime();
-}
-
-function remaining(until: number, now: number) {
-  const total = Math.max(0, Math.floor((until - now) / 1000));
+function remaining(now: number) {
+  const total = Math.max(0, Math.floor((saleDeadline() - now) / 1000));
   return {
     days: Math.floor(total / 86400),
     hours: Math.floor((total % 86400) / 3600),
@@ -25,36 +21,32 @@ function remaining(until: number, now: number) {
   };
 }
 
-/** Odbrojavanje novogodišnjeg popusta, iznad thumbnail paketa. */
+/** Odbrojavanje do kraja akcije. Posle roka nestaje samo. */
 export function SaleCountdown() {
-  const until = saleDeadline(NEW_YEAR_SALE.untilLabel);
+  const active = useSaleActive();
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    const tick = () => setNow(Date.now());
-    tick();
-    const clock = window.setInterval(tick, 1000);
+    const clock = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(clock);
   }, []);
 
-  const clock = now === null ? null : remaining(until, now);
+  if (!active) return null;
+  const left = now === null ? null : remaining(now);
 
   return (
-    <div className="my-8 flex flex-col gap-6 rounded-[1.6rem] border border-white/10 bg-white/[0.04] px-5 py-5 sm:my-10 sm:px-7 sm:py-6 lg:flex-row lg:items-center lg:justify-between">
-      <div>
-        <p className="text-sm font-semibold text-[#ff8fa3]">−{NEW_YEAR_SALE.percent}% na sve pakete</p>
-        <p className="mt-1 font-heading text-3xl font-black uppercase italic leading-none tracking-tight text-white sm:text-4xl">
-          {NEW_YEAR_SALE.title}
-        </p>
-        <p className="mt-2 text-sm text-zinc-400">Važi do {NEW_YEAR_SALE.untilLabel}</p>
-      </div>
-      <ul className="grid grid-cols-4 gap-2 sm:gap-3" aria-label={`Preostalo do ${NEW_YEAR_SALE.untilLabel}`}>
+    <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <p className="text-lg font-bold sm:text-xl">
+        {NEW_YEAR_SALE.title}: −{NEW_YEAR_SALE.percent}% na sve pakete
+        <span className="block text-sm font-normal text-zinc-400">Važi do {NEW_YEAR_SALE.untilLabel}</span>
+      </p>
+      <ul className="flex gap-5 sm:gap-7" role="timer" aria-label={`Preostalo do ${NEW_YEAR_SALE.untilLabel}`}>
         {UNITS.map((unit) => (
-          <li key={unit.key} className="min-w-16 rounded-2xl border border-white/10 bg-black/40 px-2 py-3 text-center sm:min-w-20 sm:px-4">
-            <p className="font-heading text-3xl font-black italic tabular-nums leading-none text-white sm:text-4xl">
-              {String(clock?.[unit.key] ?? 0).padStart(2, "0")}
+          <li key={unit.key} className="min-w-12">
+            <p className="font-heading text-3xl font-black italic leading-none tabular-nums sm:text-4xl">
+              {left ? String(left[unit.key]).padStart(2, "0") : "--"}
             </p>
-            <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">{unit.label}</p>
+            <p className="mt-1 text-xs text-zinc-400">{unit.label}</p>
           </li>
         ))}
       </ul>

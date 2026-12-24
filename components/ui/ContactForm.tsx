@@ -15,7 +15,7 @@ type Status = "idle" | "submitting" | "sent" | "fallback";
 type FieldErrors = Partial<Record<ContactField, string>>;
 
 const inputClasses =
-  "w-full rounded-xl border border-ghost-line-strong bg-ghost-black/60 px-4 py-3 text-base text-white placeholder:text-zinc-500 transition focus:border-ghost-purple focus:outline-none focus:ring-2 focus:ring-ghost-purple/40 aria-invalid:border-rose-400";
+  "w-full rounded-xl border border-ghost-line-strong bg-ghost-black/60 px-4 py-3 text-base text-white placeholder:text-zinc-400 transition focus:border-[#60a5fa] focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/40 aria-invalid:border-rose-400";
 
 /**
  * Kontakt forma bez naloga i baze.

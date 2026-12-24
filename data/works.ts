@@ -13,7 +13,7 @@ import type { SectionCopy } from "./types";
 export const worksCopy: SectionCopy = {
   eyebrow: "Naši radovi",
   title: "Ovo ćemo napraviti *za tebe*",
-  subtitle: "Thumbnail-i i kratki format. Klikni na rad da ga pogledaš u punoj veličini.",
+  subtitle: "Klikni na rad da ga pogledaš u punoj veličini.",
 };
 
 /** Izdvojeni thumbnail-i. Prvi je velika kartica, ostali idu pored i ispod. */
@@ -53,6 +53,10 @@ export type Work = {
   image: string;
   /** Lokalni mp4, npr. "/works/reels/klip-1.mp4". Kartica ga vrti utišano, modal sa zvukom. */
   videoFile?: string;
+  /** Mali klip bez zvuka koji se vrti na kartici */
+  previewFile?: string;
+  /** Slika kanala pored naslova; bez nje se crta prvo slovo */
+  avatar?: string;
   /** YouTube ili Vimeo link — rad dobija play ikonicu i otvara video u modalu */
   videoUrl?: string;
   /** Link ka živom sajtu (za web dizajn) */
@@ -64,7 +68,7 @@ export const works: Work[] = [
   { id: "peki", category: "thumbnails", client: "Peki", title: "Moraš biti bogat", result: "YouTube thumbnail", image: "/works/peki.jpg" },
   { id: "orlando", category: "thumbnails", client: "Orlando Santucci", title: "Taught sales to Zac's clients", result: "YouTube thumbnail", image: "/works/orlando.jpg" },
   { id: "ilovaca", category: "thumbnails", client: "Doktor Habi", title: "Oranje smrznute ilovače", result: "YouTube thumbnail", image: "/works/ilovaca.jpg" },
-  { id: "ux-ui", category: "thumbnails", client: "Nauci Dizajn", title: "Dobre i loše strane UX/UI dizajna", result: "YouTube thumbnail", image: "/works/ux-ui.jpg" },
+  { id: "ux-ui", category: "thumbnails", client: "Nauci Dizajn", title: "Dobre i loše strane UX/UI dizajna", result: "YouTube thumbnail", image: "/works/ux-ui.jpg", avatar: "/creators/nauci-dizajn.png" },
   { id: "bodybuilder", category: "thumbnails", client: "Peter", title: "Bodybuilder shape while working 9-5", result: "YouTube thumbnail", image: "/works/bodybuilder.jpg" },
   { id: "baterije", category: "thumbnails", client: "Mindset", title: "Puna i prazna baterija", result: "YouTube thumbnail", image: "/works/baterije.png" },
   { id: "ome-tv", category: "thumbnails", client: "Stefke", title: "OME Live TV", result: "YouTube thumbnail", image: "/works/ome-tv.jpg" },
@@ -76,13 +80,13 @@ export const works: Work[] = [
   { id: "direct-action", category: "thumbnails", client: "Vartalaap", title: "Direct Action Day", result: "YouTube thumbnail", image: "/works/direct-action.jpg" },
   { id: "telegram", category: "thumbnails", client: "Ramiz", title: "Unlocking Telegram for mobile growth", result: "YouTube thumbnail", image: "/works/telegram.jpg" },
   { id: "yasuo", category: "thumbnails", client: "Krtoni", title: "Najbolji balkanski Yasuo / Yone", result: "YouTube thumbnail", image: "/works/yasuo.jpg" },
-  { id: "moto", category: "thumbnails", client: "ST Moto", title: "Pobjednik klase?", result: "YouTube thumbnail", image: "/works/moto.jpg" },
+  { id: "moto", category: "thumbnails", client: "ST Moto", title: "Pobjednik klase?", result: "YouTube thumbnail", image: "/works/moto.jpg", avatar: "/creators/st-moto.png" },
   { id: "epic-fail", category: "thumbnails", client: "Andrew", title: "Epic Fail", result: "YouTube thumbnail", image: "/works/epic-fail.jpg" },
-  { id: "gastro", category: "thumbnails", client: "Gastro", title: "Novogodišnji specijal", result: "YouTube thumbnail", image: "/works/gastro.jpg" },
+  { id: "gastro", category: "thumbnails", client: "Gastro", title: "Novogodišnji specijal", result: "YouTube thumbnail", image: "/works/gastro.jpg", avatar: "/creators/gastro-trazilica.png" },
   { id: "dizne", category: "thumbnails", client: "Ivkee", title: "Otišle dizne", result: "YouTube thumbnail", image: "/works/dizne.jpg" },
   { id: "suma", category: "thumbnails", client: "Sergej", title: "Noć u šumi", result: "YouTube thumbnail", image: "/works/suma.jpg" },
   { id: "borizona", category: "thumbnails", client: "Borizona", title: "Live Borizona", result: "YouTube thumbnail", image: "/works/borizona.jpg" },
-  { id: "stream", category: "thumbnails", client: "Mihajlo Madic", title: "Stream počinje uskoro", result: "YouTube thumbnail", image: "/works/stream.jpg" },
+  { id: "stream", category: "thumbnails", client: "Mihajlo Madic", title: "Stream počinje uskoro", result: "YouTube thumbnail", image: "/works/stream.jpg", avatar: "/creators/mihajlo-madic.png" },
   { id: "gta", category: "thumbnails", client: "Luka Obradović", title: "GTA maraton", result: "YouTube thumbnail", image: "/works/gta-maraton.jpg" },
 
   /* ---------------------------- Kratki format --------------------------- */
@@ -90,28 +94,34 @@ export const works: Work[] = [
     id: "klip-1",
     category: "video",
     client: "Ghost Force",
+    avatar: "/brand/favicon.png",
     title: "Boost CTR Now",
     result: "Boost CTR Now",
-    image: "/works/reels/klip-1.mp4",
-    videoFile: "/works/reels/klip-1.mp4",
+    image: "/works/reels/web/klip-1.jpg",
+    previewFile: "/works/reels/web/klip-1-preview.mp4",
+    videoFile: "/works/reels/web/klip-1.mp4",
   },
   {
     id: "klip-2",
     category: "video",
     client: "Djurdjevic Tattoo",
+    avatar: "/creators/uros-djurdjevic.jpg",
     title: "Healing Process",
     result: "Short form",
-    image: "/works/reels/klip-2.mp4",
-    videoFile: "/works/reels/klip-2.mp4",
+    image: "/works/reels/web/healing-process.jpg",
+    previewFile: "/works/reels/web/healing-process-preview.mp4",
+    videoFile: "/works/reels/web/healing-process.mp4",
   },
   {
     id: "klip-3",
     category: "video",
     client: "Luka Silni",
+    avatar: "/creators/luka-silni.png",
     title: "Najava za vlog",
     result: "Short form",
-    image: "/works/reels/klip-3.mp4",
-    videoFile: "/works/reels/klip-3.mp4",
+    image: "/works/reels/web/klip-3.jpg",
+    previewFile: "/works/reels/web/klip-3-preview.mp4",
+    videoFile: "/works/reels/web/klip-3.mp4",
   },
   {
     id: "klip-4",
@@ -119,8 +129,9 @@ export const works: Work[] = [
     client: "Nikola",
     title: "SinoBridge Reklama",
     result: "Short form",
-    image: "/works/reels/klip-4.mp4",
-    videoFile: "/works/reels/klip-4.mp4",
+    image: "/works/reels/web/klip-4.jpg",
+    previewFile: "/works/reels/web/klip-4-preview.mp4",
+    videoFile: "/works/reels/web/klip-4.mp4",
   },
 
   /* --------------------------- Video editing --------------------------- */
@@ -263,6 +274,6 @@ export const worksLabels = {
   shortForm: "Kratki format",
   thumbnailTag: "Thumbnail",
   reelTag: "Reel",
-  seeAll: "Pogledaj sve radove",
-  hideAll: "Sakrij ostale radove",
+  seeAll: "Pogledaj sve thumbnail-e",
+  hideAll: "Prikaži manje",
 };

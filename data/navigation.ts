@@ -1,4 +1,4 @@
-import { COPYRIGHT_YEAR, NEW_YEAR_SALE, OWNER_NAME, STUDIO_NAME } from "@/lib/config";
+import { COPYRIGHT_YEAR, NEW_YEAR_SALE, STUDIO_NAME } from "@/lib/config";
 
 /** ID-jevi sekcija (koriste se za anchor linkove, npr. /#radovi) */
 export const sectionIds = {
@@ -45,7 +45,7 @@ export const navCta = { label: "Kontaktiraj nas", href: CONTACT_HREF };
 /** Tanka traka na vrhu stranice */
 export const banner = {
   enabled: true,
-  text: `${NEW_YEAR_SALE.title} −${NEW_YEAR_SALE.percent}% na sve pakete do ${NEW_YEAR_SALE.untilLabel}`,
+  text: `${NEW_YEAR_SALE.title} −${NEW_YEAR_SALE.percent}% do ${NEW_YEAR_SALE.untilLabel}`,
   cta: { label: "Pogledaj pakete", href: `/#${sectionIds.pricing}` },
   closeLabel: "Zatvori obaveštenje",
 };
@@ -60,7 +60,7 @@ export const footer = {
     { label: "Uslovi korišćenja", href: "/uslovi" },
     { label: "Privatnost", href: "/privatnost" },
   ],
-  copyright: `© ${COPYRIGHT_YEAR} ${STUDIO_NAME} · ${OWNER_NAME}`,
+  copyright: `© ${COPYRIGHT_YEAR} ${STUDIO_NAME}`,
 };
 
 /** Plutajući elementi (WhatsApp dugme i mobilna traka) */

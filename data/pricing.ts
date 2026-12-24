@@ -80,10 +80,10 @@ export const pricingPlans: PricingPlan[] = [
 export const pricingMeta = {
   currency: CURRENCY,
   /** Poruka koja se popuni u WhatsApp-u kada klijent klikne na paket */
-  whatsappMessage: (planName: string) =>
-    `Zdravo! Javljam se preko sajta ${STUDIO_NAME}. Zanima me paket "${planName}" uz novogodišnji popust od ${NEW_YEAR_SALE.percent}%.`,
+  whatsappMessage: (planName: string, sale: boolean) =>
+    `Zdravo! Javljam se preko sajta ${STUDIO_NAME}. Zanima me paket "${planName}"${sale ? ` uz novogodišnji popust od ${NEW_YEAR_SALE.percent}%` : ""}.`,
   note: {
-    text: "Video editing, motion design i web dizajn — cena po dogovoru",
+    text: "Video editing, motion design i web dizajn: cena po dogovoru",
     description:
       "Svaki projekat je drugačiji. Pošalji šta ti treba i dobijaš ponudu sa cenom i rokom.",
     button: "Pošalji upit",

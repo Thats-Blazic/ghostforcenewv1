@@ -2,9 +2,10 @@ import { STATS } from "@/lib/config";
 import { CONTACT_HREF, sectionIds } from "./navigation";
 
 export const hero = {
-  badge: "#1  Za Thumbnail Design i Editing",
+  badge: "#1 za thumbnail dizajn i editing",
   /** Naslov je složen u Hero.tsx: „Izdvoji se“ / malo „od“ / veliko „konkurencije“. */
   title: "Izdvoji se od konkurencije",
+  lead: "Thumbnail, video, motion i sajt za kreatore i brendove koji žele da ih publika primeti.",
   clientsLabel: "Iza najvećih imena",
   primaryCta: { label: "Naruči projekat", href: CONTACT_HREF },
   secondaryCta: { label: "Pogledaj radove", href: `/#${sectionIds.works}` },

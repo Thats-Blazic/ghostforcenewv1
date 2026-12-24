@@ -102,6 +102,13 @@ export const creators: CreatorCard[] = [
     quote: "Lako se dogovorimo, i uglavnom bude kako sam zamislio. Nekad i bolje.",
     rating: 5,
   },
+  {
+    name: "Uroš Djurdjević",
+    image: "/creators/uros-djurdjevic.jpg",
+    fit: "cover",
+    quote: "Pomogao mi je da izvučem svoj brend i biznis na najveći nivo... Čista preporuka 10/10!!",
+    rating: 5,
+  },
 ];
 
 export type Review = {

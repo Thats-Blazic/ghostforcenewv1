@@ -22,7 +22,7 @@ export function Highlight({ text }: { text: string }) {
 }
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)}>{children}</div>;
 }
 
 /** Mala oznaka iznad naslova sekcije */
@@ -60,6 +60,18 @@ export function Section({
     >
       <Container className={containerClassName}>{children}</Container>
     </section>
+  );
+}
+
+/** Glavni naslov sekcije: veliki kurziv i, po potrebi, rečenica pored njega. */
+export function SectionTitle({ id, title, lead, stacked }: { id: string; title: string; lead?: string; stacked?: boolean }) {
+  return (
+    <Reveal className={cn("mb-10 grid gap-5 sm:mb-14", !stacked && "lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-12")}>
+      <h2 id={`${id}-naslov`} className="display-title text-[clamp(2.3rem,6vw,4.5rem)]">
+        {title.replace(/\*/g, "")}
+      </h2>
+      {lead ? <p className="max-w-md text-base leading-relaxed text-zinc-300 text-pretty sm:text-lg">{lead}</p> : null}
+    </Reveal>
   );
 }
 

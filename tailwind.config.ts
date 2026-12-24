@@ -15,6 +15,7 @@ const config: Config = {
           raised: "var(--ghost-raised)",
           line: "var(--ghost-line)",
           "line-strong": "var(--ghost-line-strong)",
+          sky: "var(--ghost-sky)",
           purple: "var(--ghost-purple)",
           fuchsia: "var(--ghost-fuchsia)",
           pink: "var(--ghost-pink)",

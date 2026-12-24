@@ -1,10 +1,10 @@
-import { OWNER_NAME, STUDIO_NAME } from "@/lib/config";
+import { STUDIO_NAME } from "@/lib/config";
 
 /** Tekstovi za Google, Open Graph (Facebook, Discord, WhatsApp...) i Twitter/X kartice. */
 export const seo = {
-  title: `${STUDIO_NAME}  `,
+  title: STUDIO_NAME,
   titleTemplate: `%s · ${STUDIO_NAME}`,
-  description: `${STUDIO_NAME} · ${OWNER_NAME} — thumbnail dizajn za YouTubere i kreatore, video editing, motion design i web dizajn. Brza isporuka i direktna komunikacija.`,
+  description: `Thumbnail dizajn za YouTubere i kreatore, video editing, motion design i web dizajn. Brza isporuka i direktna komunikacija.`,
   keywords: [
     "thumbnail dizajn",
     "YouTube thumbnail",
@@ -17,7 +17,6 @@ export const seo = {
     "banner za YouTube",
     "logo dizajn",
     STUDIO_NAME,
-    OWNER_NAME,
   ],
   ogImageAlt: `${STUDIO_NAME} — thumbnail-i, video i dizajn koji teraju ljude da kliknu`,
   /** Opis u JSON-LD (Organization) */

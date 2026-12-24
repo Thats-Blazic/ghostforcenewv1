@@ -1,5 +1,6 @@
 import { EMAIL, NEW_YEAR_SALE, PRICES, formatMoney, salePrice } from "@/lib/config";
 import { faqs } from "@/data/faq";
+import { isSaleActive } from "@/lib/sale";
 
 export type BotReply = {
   text: string;
@@ -8,8 +9,8 @@ export type BotReply = {
 };
 
 const money = (amount: number) => formatMoney(amount);
-const saleLine = `${NEW_YEAR_SALE.title} je −${NEW_YEAR_SALE.percent}% na sve pakete, do ${NEW_YEAR_SALE.untilLabel}.`;
-const priced = (amount: number) => `${money(salePrice(amount))} umesto ${money(amount)}`;
+const saleLine = () => isSaleActive() ? `${NEW_YEAR_SALE.title} je −${NEW_YEAR_SALE.percent}% na sve pakete, do ${NEW_YEAR_SALE.untilLabel}. ` : "";
+const priced = (amount: number) => isSaleActive() ? `${money(salePrice(amount))} umesto ${money(amount)}` : money(amount);
 
 function fold(value: string) {
   return value
@@ -28,7 +29,7 @@ function faq(question: string) {
 type Topic = {
   id: string;
   keys: string[];
-  answer: string;
+  answer: string | (() => string);
 };
 
 const topics: Topic[] = [
@@ -46,22 +47,22 @@ const topics: Topic[] = [
   {
     id: "creator",
     keys: ["creator", "preporuk", "10 thumbnail", "deset thumbnail"],
-    answer: `${faq("Šta je u Creator paketu?")} ${saleLine} Cena je ${priced(PRICES.popular)}.`,
+    answer: () => `${faq("Šta je u Creator paketu?")} ${saleLine()}Cena je ${priced(PRICES.popular)}.`,
   },
   {
     id: "pro",
     keys: ["pro paket", "pro saradn", "mesecno", "mesečno", "20 thumbnail", "neogranic"],
-    answer: `${faq("Šta uključuje Pro?")} ${saleLine} Cena je ${priced(PRICES.pro)} mesečno.`,
+    answer: () => `${faq("Šta uključuje Pro?")} ${saleLine()}Cena je ${priced(PRICES.pro)} mesečno.`,
   },
   {
     id: "starter",
     keys: ["starter", "jedan thumbnail", "pojedinac"],
-    answer: `${saleLine} Starter je ${priced(PRICES.starter)} po thumbnail-u. Uključuje 1 thumbnail po meri, 2 runde korekcija, isporuku za 48h i PNG i JPG spremne za YouTube.`,
+    answer: () => `${saleLine()}Starter je ${priced(PRICES.starter)} po thumbnail-u. Uključuje 1 thumbnail po meri, 2 runde korekcija, isporuku za 48h i PNG i JPG spremne za YouTube.`,
   },
   {
     id: "price",
     keys: ["cena", "cene", "kosta", "košta", "koliko kosta", "koliko košta", "eur", "evra", "dinara", "paket"],
-    answer: `${saleLine} Starter je ${priced(PRICES.starter)} po thumbnail-u. Creator paket, naša preporuka, je ${priced(PRICES.popular)} za 10 thumbnail-a u željenom stilu. Pro je ${priced(PRICES.pro)} mesečno, do 40 thumbnail-a. Video, motion i sajt idu po dogovoru.`,
+    answer: () => `${saleLine()}Starter je ${priced(PRICES.starter)} po thumbnail-u. Creator paket, naša preporuka, je ${priced(PRICES.popular)} za 10 thumbnail-a u željenom stilu. Pro je ${priced(PRICES.pro)} mesečno, do 40 thumbnail-a. Video, motion i sajt idu po dogovoru.`,
   },
   {
     id: "deadline",
@@ -149,7 +150,7 @@ export function answerQuestion(question: string): BotReply {
     return { text: faq("Koliki je rok isporuke?") };
   }
 
-  return { text: best.answer };
+  return { text: typeof best.answer === "string" ? best.answer : best.answer() };
 }
 
 export const botPrompts = [

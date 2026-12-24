@@ -11,9 +11,9 @@ export const finalCta = {
   whatsappMessage: `Zdravo! Javljam se preko sajta ${STUDIO_NAME}. Zanima me saradnja.`,
   channelsLabel: "Ili nas pronađi ovde",
   channels: {
-    discord: "Discord",
-    instagram: "Instagram",
-    email: "Email",
+    discord: "Uđi na server",
+    instagram: "Pogledaj profil",
+    email: "Piši na email",
   },
 };
 

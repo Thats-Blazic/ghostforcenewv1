@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -10,21 +9,11 @@ import {
   DISCORD_URL,
   EMAIL,
   INSTAGRAM_URL,
-  OWNER_NAME,
   SITE_URL,
   STUDIO_NAME,
 } from "@/lib/config";
+import "./fonts.css";
 import "./globals.css";
-
-/* Fontovi se preuzimaju pri build-u i služe sa tvog domena (bez zahteva ka Google-u).
-   "latin-ext" je obavezan zbog slova č, ć, š, ž i đ. */
-const poppins = Poppins({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-  variable: "--font-body",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,8 +24,8 @@ export const metadata: Metadata = {
   description: seo.description,
   keywords: seo.keywords,
   applicationName: STUDIO_NAME,
-  authors: [{ name: OWNER_NAME }],
-  creator: OWNER_NAME,
+  authors: [{ name: STUDIO_NAME }],
+  creator: STUDIO_NAME,
   publisher: STUDIO_NAME,
   openGraph: {
     type: "website",
@@ -69,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050208",
+  themeColor: "#05070f",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -85,12 +74,6 @@ const organizationJsonLd = {
   logo: `${SITE_URL}/brand/favicon.png`,
   description: seo.organizationDescription,
   email: EMAIL,
-  founder: {
-    "@type": "Person",
-    name: OWNER_NAME,
-    jobTitle: seo.founderJobTitle,
-    worksFor: { "@id": `${SITE_URL}/#organization` },
-  },
   sameAs: [INSTAGRAM_URL, DISCORD_URL],
   contactPoint: {
     "@type": "ContactPoint",
@@ -105,8 +88,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="sr"
       data-scroll-behavior="smooth"
-      className={poppins.variable}
     >
+      <head>
+        <link rel="preload" href="/fonts/poppins-latin-900-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-dvh">
         <script
           type="application/ld+json"

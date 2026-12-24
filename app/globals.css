@@ -5,22 +5,25 @@
 /* Dizajn tokeni — menjaj boje ovde                                    */
 /* ------------------------------------------------------------------ */
 :root {
-  --ghost-black: #050208;
-  --ghost-night: #08060f;
-  --ghost-surface: #100b1a;
-  --ghost-raised: #181125;
-  --ghost-line: rgba(255, 255, 255, 0.07);
-  --ghost-line-strong: rgba(255, 255, 255, 0.14);
+  --font-body: "Poppins";
 
-  /* Puna ljubičasta ostaje za reč „konkurencije”. Glavni preliv je plavi. */
-  --ghost-purple: #7c3aed;
-  --ghost-fuchsia: #8b5cf6;
-  --ghost-pink: #a78bfa;
-  --ghost-violet-deep: #5b21b6;
-  --ghost-muted: #a1a1aa;
+  --ghost-black: #05070f;
+  --ghost-night: #070a15;
+  --ghost-surface: #0b1020;
+  --ghost-raised: #131b33;
+  --ghost-line: rgba(150, 180, 255, 0.13);
+  --ghost-line-strong: rgba(150, 180, 255, 0.26);
+
+  /* Plava je boja studija. Crvena (#ff2a4a) je samo za Ghost Pack. */
+  --ghost-sky: #7cc0ff;
+  --ghost-purple: #3b82f6;
+  --ghost-fuchsia: #60a5fa;
+  --ghost-pink: #7cc0ff;
+  --ghost-violet-deep: #1e40af;
+  --ghost-muted: #a3acc2;
 
   --ghost-gradient: linear-gradient(100deg, #7dd3fc 0%, #60a5fa 42%, #2563eb 100%);
-  --ghost-gradient-strong: linear-gradient(100deg, #60a5fa 0%, #2563eb 100%);
+  --ghost-gradient-strong: linear-gradient(100deg, #2f6df0 0%, #1d4fd8 100%);
 
   --nav-height: 4rem;
 }
@@ -249,10 +252,63 @@
     animation-delay: var(--float-delay, 0s);
   }
 
+  /* Naslovi sekcija. Razmak između reči je veći jer ga zbijen kurziv guta. */
+  .display-title {
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    word-spacing: 0.1em;
+    text-wrap: balance;
+  }
+
+  .uppercase.italic {
+    word-spacing: 0.12em;
+  }
+
+  .panel {
+    border: 1px solid var(--ghost-line);
+    background: var(--ghost-surface);
+  }
+
+  .panel-link {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .panel-link:hover {
+    background: var(--ghost-raised);
+    border-color: var(--ghost-line-strong);
+  }
+
+  .plan-featured {
+    border: 1px solid #4b86ff;
+    background: linear-gradient(170deg, #1a4bc4 0%, #10275f 45%, #0b1430 100%);
+  }
+
+  .work-frame {
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color 0.2s ease;
+  }
+
+  .group:hover > .work-frame {
+    outline-color: #3b82f6;
+  }
+
+  /* Hero: zid prigušenih thumbnail-a */
+  .hero-word {
+    background: linear-gradient(100deg, #a5d6ff 0%, #4d94ff 55%, #2f6df0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   .thumb-wall {
     position: absolute;
-    inset: -8%;
-    z-index: 0;
+    inset: 0;
     overflow: hidden;
     perspective: 1400px;
   }
@@ -265,7 +321,6 @@
     gap: 1rem;
     width: max(1800px, 165vw);
     height: max(1500px, 195vh);
-    opacity: 0.62;
     transform: translate(-50%, -50%) rotateX(30deg) rotateZ(-15deg);
   }
 
@@ -277,9 +332,7 @@
   .thumb-track {
     display: flex;
     flex-direction: column;
-    animation-name: thumb-up;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+    animation: thumb-up linear infinite;
     will-change: transform;
   }
 
@@ -289,6 +342,333 @@
 
   .thumb-card {
     margin-bottom: 1rem;
+  }
+
+  .thumb-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 7, 15, 0.62);
+    transition: opacity 0.5s ease;
+  }
+
+  .thumb-lit::after {
+    animation: thumb-lit 14s ease-in-out var(--lit-delay, 0s) infinite;
+  }
+
+  .thumb-card:hover::after {
+    animation: none;
+    opacity: 0;
+    transition-duration: 0.12s;
+  }
+
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(5, 7, 15, 0.75), transparent 18%, transparent 72%, var(--ghost-black)),
+      radial-gradient(ellipse 54% 50% at 50% 50%, rgba(5, 7, 15, 0.94) 0%, rgba(5, 7, 15, 0.8) 55%, transparent 100%);
+  }
+
+  @media (max-width: 767px) {
+    .hero-shade {
+      background: linear-gradient(to bottom, rgba(5, 7, 15, 0.45), rgba(5, 7, 15, 0.8) 30%, rgba(5, 7, 15, 0.8) 75%, var(--ghost-black));
+    }
+  }
+
+  /* Usluge: tri thumbnail-a jedan preko drugog */
+  .thumb-fan {
+    position: absolute;
+    inset: auto 0 0;
+    height: 66%;
+  }
+
+  .thumb-fan > div {
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 4px var(--ghost-surface);
+  }
+
+  .thumb-fan > :nth-child(1) {
+    right: -6%;
+    top: 0;
+    transform: rotate(5deg);
+  }
+
+  .thumb-fan > :nth-child(2) {
+    left: 22%;
+    top: 16%;
+    transform: rotate(-1deg);
+  }
+
+  .thumb-fan > :nth-child(3) {
+    left: -4%;
+    top: 36%;
+    transform: rotate(-6deg);
+  }
+
+  .pack-image {
+    mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 98%);
+    mask-image: radial-gradient(closest-side, #000 62%, transparent 98%);
+  }
+
+  /* Proces: slojevi na timeline-u */
+  .timeline {
+    --names: 0px;
+    position: relative;
+  }
+
+  .timeline-ruler,
+  .timeline-area {
+    display: none;
+  }
+
+  .timeline-row {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--ghost-line);
+  }
+
+  .timeline-clip {
+    margin-top: 0.4rem;
+    padding-left: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #c3cbe0;
+  }
+
+  @media (min-width: 1024px) {
+    .timeline {
+      --names: 19rem;
+      overflow: hidden;
+      border: 1px solid var(--ghost-line);
+      border-radius: 1.5rem;
+      background: var(--ghost-surface);
+      view-timeline: --process block;
+    }
+
+    .timeline-ruler {
+      display: block;
+      height: 1.75rem;
+      margin-left: var(--names);
+      background:
+        repeating-linear-gradient(90deg, var(--ghost-line-strong) 0 1px, transparent 1px 10%) 0 100% / 100% 60% no-repeat,
+        repeating-linear-gradient(90deg, var(--ghost-line) 0 1px, transparent 1px 2%) 0 100% / 100% 30% no-repeat;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: var(--names) 1fr;
+      align-items: stretch;
+      padding: 0;
+    }
+
+    .timeline-row h3 {
+      padding: 1rem 1rem 1rem 1.5rem;
+    }
+
+    .timeline-lane {
+      padding: 0.5rem 0;
+      border-left: 1px solid var(--ghost-line);
+    }
+
+    .timeline-clip {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      width: 48%;
+      min-height: 5.25rem;
+      margin: 0 0 0 calc(var(--step) * 10.2%);
+      padding: 0.7rem 1.1rem;
+      border-radius: 0.5rem;
+      background: color-mix(in oklab, #2f6df0 calc(var(--step) * 13% + 22%), #0f1730);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #eef3ff;
+    }
+
+    @supports (animation-timeline: view()) {
+      .timeline-area {
+        position: absolute;
+        inset: 0 0 0 var(--names);
+        display: block;
+        pointer-events: none;
+        container-type: inline-size;
+      }
+
+      .timeline-playhead {
+        position: absolute;
+        inset-block: 0;
+        left: 0;
+        width: 2px;
+        background: #a5d6ff;
+        animation: playhead linear both;
+        animation-timeline: --process;
+        animation-range: entry 70% exit 20%;
+      }
+
+      .timeline-playhead::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -6px;
+        width: 14px;
+        height: 16px;
+        background: inherit;
+        clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+      }
+    }
+  }
+
+  /* Recenzije: špil fotografija, citat reč po reč i traka koja meri vreme */
+  .review-deck {
+    position: relative;
+    width: min(100%, 21rem);
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 1023px) {
+    .review-deck {
+      width: min(68%, 17rem);
+    }
+  }
+
+  .review-photo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid var(--ghost-line-strong);
+    transition:
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.45s ease;
+  }
+
+  .review-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ghost-black);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .review-photo[data-place="0"] {
+    z-index: 4;
+    transform: rotate(-3deg);
+  }
+
+  .review-photo[data-place="1"] {
+    z-index: 3;
+    transform: translate(9%, 3%) rotate(5deg) scale(0.95);
+  }
+
+  .review-photo[data-place="2"] {
+    z-index: 2;
+    transform: translate(17%, 7%) rotate(12deg) scale(0.89);
+  }
+
+  .review-photo[data-place="3"] {
+    z-index: 1;
+    opacity: 0;
+    transform: translate(20%, 10%) rotate(16deg) scale(0.82);
+  }
+
+  .review-photo[data-place="gone"] {
+    z-index: 5;
+    opacity: 0;
+    transform: translate(-75%, -8%) rotate(-26deg);
+  }
+
+  .review-photo[data-place="1"]::after {
+    opacity: 0.45;
+  }
+
+  .review-photo[data-place="2"]::after {
+    opacity: 0.7;
+  }
+
+  .review-quote {
+    grid-area: 1 / 1;
+    align-self: center;
+    visibility: hidden;
+  }
+
+  .review-quote[data-active="true"] {
+    visibility: visible;
+  }
+
+  .review-word {
+    display: inline-block;
+  }
+
+  .review-quote[data-active="true"] .review-word {
+    animation: word-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 38ms + 120ms) both;
+  }
+
+  .review-quote[data-active="true"] .review-name {
+    animation: word-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+
+  .review-quote[data-active="true"] .review-star {
+    animation: star-in 0.45s cubic-bezier(0.34, 1.7, 0.5, 1) calc(var(--i) * 80ms + 400ms) both;
+  }
+
+  .review-pick {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 0.75rem;
+    color: #a3acc2;
+    opacity: 0.55;
+    transition:
+      opacity 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .review-pick:hover,
+  .review-pick[aria-current="true"] {
+    color: #fff;
+    opacity: 1;
+  }
+
+  .review-bar {
+    order: -1;
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--ghost-line-strong);
+  }
+
+  .review-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--ghost-sky);
+    transform-origin: left;
+    animation: review-time 7s linear both paused;
+  }
+
+  .review-stage[data-running="true"] .review-bar > span {
+    animation-play-state: running;
+  }
+
+  .review-stage:has(:focus-visible) .review-bar > span {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .review-stage:hover .review-bar > span {
+      animation-play-state: paused;
+    }
   }
 
   .hero-orb {
@@ -368,7 +748,7 @@
   }
 
   .modal::backdrop {
-    background: rgba(5, 2, 8, 0.82);
+    background: rgba(5, 7, 15, 0.82);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     animation: fade-in 0.28s ease;
@@ -449,6 +829,44 @@
   }
 }
 
+@keyframes thumb-lit {
+  0%,
+  26%,
+  100% {
+    opacity: 1;
+  }
+  6%,
+  20% {
+    opacity: 0;
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(3deg);
+  }
+}
+
+@keyframes star-in {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+  }
+}
+
+@keyframes review-time {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes playhead {
+  to {
+    transform: translateX(99.7cqw);
+  }
+}
+
 @keyframes thumb-up {
   from {
     transform: translateY(0);
@@ -464,68 +882,6 @@
   }
   to {
     transform: translateY(0);
-  }
-}
-
-.service-card {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.35s ease, border-color 0.35s ease;
-}
-
-.service-card::before {
-  content: "";
-  position: absolute;
-  top: -3.5rem;
-  left: -2.5rem;
-  width: 11rem;
-  height: 11rem;
-  border-radius: 9999px;
-  background: var(--service-glow, rgba(96, 165, 250, 0.6));
-  filter: blur(28px);
-  opacity: 0.7;
-  animation: service-glow 6.5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-li:nth-child(even) .service-card::before {
-  left: auto;
-  right: -2.5rem;
-  animation-delay: -2.4s;
-}
-
-.service-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.service-icon {
-  animation: service-icon 3.8s ease-in-out infinite;
-  transition: transform 0.35s ease;
-}
-
-.service-card:hover .service-icon {
-  animation-play-state: paused;
-  transform: scale(1.08) rotate(-6deg);
-}
-
-@keyframes service-glow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(22px, 18px, 0) scale(1.2);
-  }
-}
-
-@keyframes service-icon {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
   }
 }
 
@@ -584,8 +940,9 @@ li:nth-child(even) .service-card::before {
   .float,
   .marquee-track,
   .thumb-track,
-  .service-card::before,
-  .service-icon {
+  .thumb-lit::after,
+  .review-bar > span,
+  .timeline-playhead {
     animation: none !important;
   }
 

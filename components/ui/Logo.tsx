@@ -9,7 +9,7 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
     <Link
       href="/"
       onClick={onClick}
-      aria-label={`${STUDIO_NAME} — početna`}
+      aria-label={`${STUDIO_NAME}, početna`}
       className={cn("group inline-flex items-center gap-2.5 rounded-lg", className)}
     >
       <Image
